@@ -24,7 +24,14 @@ export default async function SiteHeader() {
           </svg>
           <span>SchemeSetu</span>
         </Link>
+
         <div className="nav-actions">
+          <Link href="/news" className="nav-link nav-ghost">
+            News
+          </Link>
+          <Link href="/community" className="nav-link nav-ghost">
+            Community
+          </Link>
           {user ? (
             <>
               <Link href="/match" className="nav-link nav-ghost">

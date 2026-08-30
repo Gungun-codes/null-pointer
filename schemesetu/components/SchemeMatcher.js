@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useRef } from "react";
-import { matchSchemes } from "@/lib/data/schemes";
+import { matchSchemes, whyMatch } from "@/lib/data/schemes";
+import { SECTORS } from "@/lib/data/community";
 
 const PURPOSES = ["Business", "Education"];
 const CATEGORIES = [
@@ -11,24 +12,48 @@ const CATEGORIES = [
   { val: "Vendor", label: "Street vendor" },
 ];
 const STAGES = ["First-time / greenfield venture", "Scaling an existing business"];
+const BUSINESS_TYPES = ["D2C", "B2B", "B2C", "Marketplace / Aggregator", "Services", "Other"];
 
+// Step order is dynamic: business path has one extra sub-step for business
+// details; education path skips straight to category.
 export default function SchemeMatcher() {
   const [step, setStep] = useState(1);
   const [purpose, setPurpose] = useState(null);
+
+  // Business-detail sub-step fields
+  const [sector, setSector] = useState(null);
+  const [businessType, setBusinessType] = useState(null);
+  const [registered, setRegistered] = useState(null);
+  const [pwd, setPwd] = useState(null);
+
   const [category, setCategory] = useState(null);
   const [stage, setStage] = useState(STAGES[0]);
   const [income, setIncome] = useState(250000);
+
   const [results, setResults] = useState(null);
+  const [profile, setProfile] = useState(null);
   const [openRow, setOpenRow] = useState(null);
   const resultsRef = useRef(null);
 
-  function goStep(n) {
-    setStep(n);
+  const totalSteps = purpose === "Business" ? 4 : 3;
+
+  // Maps the dynamic step number to which "slot" is being shown, since the
+  // business-detail slot only exists on the Business path.
+  const isBusinessDetailStep = purpose === "Business" && step === 2;
+  const categoryStepNumber = purpose === "Business" ? 3 : 2;
+  const finalStepNumber = purpose === "Business" ? 4 : 3;
+  const isCategoryStep = step === categoryStepNumber;
+  const isFinalStep = step === finalStepNumber;
+
+  function handlePurposeContinue() {
+    setStep(2);
   }
 
   function handleReveal() {
-    const matches = matchSchemes({ category, income, stage });
+    const currentProfile = { category, income, stage, sector, businessType, registered, pwd, purpose };
+    const matches = matchSchemes({ category, income, stage, sector });
     setResults(matches);
+    setProfile(currentProfile);
     setOpenRow(null);
     setTimeout(() => {
       resultsRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -39,13 +64,20 @@ export default function SchemeMatcher() {
     <>
       <div className="panel">
         <div className="step-track">
-          <div className={`step-dot ${step === 1 ? "active" : step > 1 ? "done" : ""}`}>1</div>
-          <div className="step-line" />
-          <div className={`step-dot ${step === 2 ? "active" : step > 2 ? "done" : ""}`}>2</div>
-          <div className="step-line" />
-          <div className={`step-dot ${step === 3 ? "active" : ""}`}>3</div>
+          {Array.from({ length: totalSteps }).map((_, i) => {
+            const n = i + 1;
+            return (
+              <span key={n} style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                <span className={`step-dot ${step === n ? "active" : step > n ? "done" : ""}`}>
+                  {n}
+                </span>
+                {n < totalSteps && <span className="step-line" />}
+              </span>
+            );
+          })}
         </div>
 
+        {/* Step 1: purpose */}
         {step === 1 && (
           <div className="step-view">
             <p className="field-label">What is this for?</p>
@@ -63,14 +95,87 @@ export default function SchemeMatcher() {
             </div>
             <div className="step-actions">
               <span />
-              <button className="btn-primary" disabled={!purpose} onClick={() => goStep(2)}>
+              <button className="btn-primary" disabled={!purpose} onClick={handlePurposeContinue}>
                 Continue
               </button>
             </div>
           </div>
         )}
 
-        {step === 2 && (
+        {/* Step 2 (Business path only): business details */}
+        {isBusinessDetailStep && (
+          <div className="step-view">
+            <p className="field-label">What does your business do?</p>
+            <div className="field">
+              <select value={sector || ""} onChange={(e) => setSector(e.target.value || null)}>
+                <option value="">Select sector</option>
+                {SECTORS.map((s) => (
+                  <option key={s} value={s}>
+                    {s}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <p className="field-label">Business type</p>
+            <div className="pill-group">
+              {BUSINESS_TYPES.map((t) => (
+                <button
+                  key={t}
+                  type="button"
+                  className={`pill ${businessType === t ? "selected" : ""}`}
+                  onClick={() => setBusinessType(t)}
+                >
+                  {t}
+                </button>
+              ))}
+            </div>
+
+            <p className="field-label">Is your business registered? (Udyam / GST / Incorporation)</p>
+            <div className="pill-group">
+              {["Yes", "No"].map((v) => (
+                <button
+                  key={v}
+                  type="button"
+                  className={`pill ${registered === v ? "selected" : ""}`}
+                  onClick={() => setRegistered(v)}
+                >
+                  {v}
+                </button>
+              ))}
+            </div>
+
+            <p className="field-label">Do you identify as a Person with Disability (PWD)?</p>
+            <div className="pill-group">
+              {["Yes", "No"].map((v) => (
+                <button
+                  key={v}
+                  type="button"
+                  className={`pill ${pwd === v ? "selected" : ""}`}
+                  onClick={() => setPwd(v)}
+                >
+                  {v}
+                </button>
+              ))}
+            </div>
+
+            <div className="step-actions">
+              <button className="btn-text" onClick={() => setStep(1)}>
+                Back
+              </button>
+              <button
+                className="btn-primary"
+                disabled={!sector || !businessType || !registered || !pwd}
+                onClick={() => setStep(3)}
+              >
+                Continue
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* Category step */}
+        {isCategoryStep && (
           <div className="step-view">
             <p className="field-label">Which category applies to you?</p>
             <div className="pill-group">
@@ -86,17 +191,25 @@ export default function SchemeMatcher() {
               ))}
             </div>
             <div className="step-actions">
-              <button className="btn-text" onClick={() => goStep(1)}>
+              <button
+                className="btn-text"
+                onClick={() => setStep(purpose === "Business" ? 2 : 1)}
+              >
                 Back
               </button>
-              <button className="btn-primary" disabled={!category} onClick={() => goStep(3)}>
+              <button
+                className="btn-primary"
+                disabled={!category}
+                onClick={() => setStep(finalStepNumber)}
+              >
                 Continue
               </button>
             </div>
           </div>
         )}
 
-        {step === 3 && (
+        {/* Final step: stage + income */}
+        {isFinalStep && (
           <div className="step-view">
             <div className="field">
               <p className="field-label">Business stage</p>
@@ -121,7 +234,7 @@ export default function SchemeMatcher() {
               <div className="range-readout">Rs. {income.toLocaleString("en-IN")}</div>
             </div>
             <div className="step-actions">
-              <button className="btn-text" onClick={() => goStep(2)}>
+              <button className="btn-text" onClick={() => setStep(categoryStepNumber)}>
                 Back
               </button>
               <button className="btn-primary" onClick={handleReveal}>
@@ -132,12 +245,12 @@ export default function SchemeMatcher() {
         )}
       </div>
 
-      {results && (
+      {results && profile && (
         <section ref={resultsRef} id="results-section">
           <div className="section-head" style={{ marginTop: 56 }}>
             <p className="eyebrow">Matched for you</p>
             <h2>Your eligible schemes</h2>
-            <p>Ranked by fit to your profile — tap any entry for the detail.</p>
+            <p>Ranked by fit to your profile — tap any entry for the full detail.</p>
           </div>
 
           <div className="ledger">
@@ -157,6 +270,29 @@ export default function SchemeMatcher() {
                 {openRow === i && (
                   <div className="ledger-detail">
                     <p>{s.desc}</p>
+
+                    <p style={{ fontWeight: 600, color: "var(--bottle-deep)" }}>
+                      {whyMatch(s, profile)}
+                    </p>
+
+                    <p style={{ fontWeight: 600, marginTop: 16, marginBottom: 6 }}>
+                      Documents required
+                    </p>
+                    <ul style={{ margin: 0, paddingLeft: 18, color: "var(--ink-soft)", fontSize: 13.5, lineHeight: 1.8 }}>
+                      {s.documents.map((d) => (
+                        <li key={d}>{d}</li>
+                      ))}
+                    </ul>
+
+                    <p style={{ fontWeight: 600, marginTop: 16, marginBottom: 6 }}>
+                      How to apply
+                    </p>
+                    <ol style={{ margin: 0, paddingLeft: 18, color: "var(--ink-soft)", fontSize: 13.5, lineHeight: 1.8 }}>
+                      {s.howToApply.map((step_, idx) => (
+                        <li key={idx}>{step_}</li>
+                      ))}
+                    </ol>
+
                     <div className="ledger-tags">
                       {s.tags.map((t) => (
                         <span className="tag" key={t}>
