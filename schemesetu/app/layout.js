@@ -1,5 +1,6 @@
 import { Martel, Karla, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
+import { LanguageProvider } from "@/lib/i18n/LanguageContext";
 
 const martel = Martel({
   subsets: ["latin"],
@@ -50,7 +51,9 @@ export default function RootLayout({ children }) {
           }}
         />
       </head>
-      <body style={{ fontFamily: "var(--font-sans), sans-serif" }}>{children}</body>
+      <body style={{ fontFamily: "var(--font-sans), sans-serif" }}>
+        <LanguageProvider>{children}</LanguageProvider>
+      </body>
     </html>
   );
 }

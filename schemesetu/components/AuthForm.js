@@ -4,12 +4,14 @@ import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
+import { useLanguage } from "@/lib/i18n/LanguageContext";
 
 export default function AuthForm({ mode }) {
   const isSignup = mode === "signup";
   const router = useRouter();
   const searchParams = useSearchParams();
   const next = searchParams.get("next") || "/match";
+  const { t } = useLanguage();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -46,7 +48,7 @@ export default function AuthForm({ mode }) {
         router.push(next);
         router.refresh();
       } else {
-        setMessage("Check your inbox for a confirmation link to activate your account.");
+        setMessage(t("confirm_email_msg"));
       }
     } else {
       const { error: signInError } = await supabase.auth.signInWithPassword({
@@ -68,19 +70,15 @@ export default function AuthForm({ mode }) {
 
   return (
     <div className="auth-shell">
-      <h1>{isSignup ? "Create your account" : "Welcome back"}</h1>
-      <p className="sub">
-        {isSignup
-          ? "One account, every scheme you qualify for."
-          : "Log in to see your matched schemes."}
-      </p>
+      <h1>{isSignup ? t("auth_signup_title") : t("auth_login_title")}</h1>
+      <p className="sub">{isSignup ? t("auth_signup_sub") : t("auth_login_sub")}</p>
 
       {error && <div className="auth-error">{error}</div>}
       {message && <div className="auth-success">{message}</div>}
 
       <form onSubmit={handleSubmit}>
         <div className="field">
-          <p className="field-label">Email</p>
+          <p className="field-label">{t("email_label")}</p>
           <input
             type="email"
             required
@@ -91,7 +89,7 @@ export default function AuthForm({ mode }) {
           />
         </div>
         <div className="field">
-          <p className="field-label">Password</p>
+          <p className="field-label">{t("password_label")}</p>
           <input
             type="password"
             required
@@ -103,18 +101,18 @@ export default function AuthForm({ mode }) {
           />
         </div>
         <button className="btn-primary" style={{ width: "100%" }} disabled={loading}>
-          {loading ? "Please wait…" : isSignup ? "Create account" : "Log in"}
+          {loading ? t("please_wait") : isSignup ? t("signup_btn") : t("login_btn")}
         </button>
       </form>
 
       <p className="auth-switch">
         {isSignup ? (
           <>
-            Already have an account? <Link href={`/login?next=${next}`}>Log in</Link>
+            {t("already_account")} <Link href={`/login?next=${next}`}>{t("log_in_link")}</Link>
           </>
         ) : (
           <>
-            New here? <Link href={`/signup?next=${next}`}>Create an account</Link>
+            {t("new_here")} <Link href={`/signup?next=${next}`}>{t("create_account_link")}</Link>
           </>
         )}
       </p>

@@ -38,35 +38,31 @@ export default function NavBar({ userEmail }) {
 
   return (
     <>
-      {/* Desktop row */}
-      <div className="nav-actions nav-actions-desktop">
-        {links}
-        <ThemeToggle />
+      <div className="nav-actions">
+        <div className="nav-links nav-links-desktop">{links}</div>
+
+        <div className="nav-controls">
+          <ThemeToggle />
+          <button
+            type="button"
+            className="nav-burger"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? (
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
+              </svg>
+            ) : (
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                <path d="M4 7h16M4 12h16M4 17h16" strokeLinecap="round" />
+              </svg>
+            )}
+          </button>
+        </div>
       </div>
 
-      {/* Mobile: hamburger trigger */}
-      <div className="nav-actions-mobile">
-        <ThemeToggle />
-        <button
-          type="button"
-          className="nav-burger"
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
-        >
-          {open ? (
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-              <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
-            </svg>
-          ) : (
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-              <path d="M4 7h16M4 12h16M4 17h16" strokeLinecap="round" />
-            </svg>
-          )}
-        </button>
-      </div>
-
-      {/* Mobile: dropdown panel */}
       {open && (
         <div className="mobile-menu">
           <div className="mobile-menu-links">{links}</div>

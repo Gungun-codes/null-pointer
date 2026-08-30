@@ -114,6 +114,36 @@ header.site-header {
   color: var(--ink);
 }
 
+.lang-toggle {
+  display: flex;
+  border: 1px solid var(--hair-strong);
+  border-radius: 20px;
+  padding: 2px;
+  flex: 0 0 auto;
+}
+
+.lang-option {
+  border: none;
+  background: transparent;
+  color: var(--stone);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  padding: 5px 10px;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.lang-option.active {
+  background: var(--bottle);
+  color: var(--ivory);
+}
+
+.lang-option:not(.active):hover {
+  color: var(--ink);
+}
+
 .theme-toggle {
   width: 32px;
   height: 32px;
@@ -168,6 +198,7 @@ header.site-header {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  align-items: center;
 }
 
 .mobile-menu-links .nav-link,
