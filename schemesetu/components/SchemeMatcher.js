@@ -33,7 +33,17 @@ export default function SchemeMatcher() {
   const [results, setResults] = useState(null);
   const [profile, setProfile] = useState(null);
   const [openRow, setOpenRow] = useState(null);
+  const [isThinking, setIsThinking] = useState(false);
+  const [thinkingLine, setThinkingLine] = useState(0);
   const resultsRef = useRef(null);
+
+  const THINKING_LINES = [
+    "Reading your profile…",
+    "Cross-referencing 6 government schemes…",
+    "Checking income and category eligibility…",
+    "Ranking by fit to your business…",
+    "Personalizing your results…",
+  ];
 
   const totalSteps = purpose === "Business" ? 4 : 3;
 
@@ -52,12 +62,27 @@ export default function SchemeMatcher() {
   function handleReveal() {
     const currentProfile = { category, income, stage, sector, businessType, registered, pwd, purpose };
     const matches = matchSchemes({ category, income, stage, sector });
-    setResults(matches);
-    setProfile(currentProfile);
-    setOpenRow(null);
+
+    setIsThinking(true);
+    setThinkingLine(0);
+
+    // Purely presentational: the matching itself is instant rule-based
+    // filtering, but stepping through these lines makes the personalization
+    // legible instead of an opaque instant swap.
+    const lineDelay = 620;
+    THINKING_LINES.forEach((_, i) => {
+      setTimeout(() => setThinkingLine(i), i * lineDelay);
+    });
+
     setTimeout(() => {
-      resultsRef.current?.scrollIntoView({ behavior: "smooth" });
-    }, 80);
+      setIsThinking(false);
+      setResults(matches);
+      setProfile(currentProfile);
+      setOpenRow(null);
+      setTimeout(() => {
+        resultsRef.current?.scrollIntoView({ behavior: "smooth" });
+      }, 80);
+    }, THINKING_LINES.length * lineDelay + 300);
   }
 
   return (
@@ -209,7 +234,7 @@ export default function SchemeMatcher() {
         )}
 
         {/* Final step: stage + income */}
-        {isFinalStep && (
+        {isFinalStep && !isThinking && (
           <div className="step-view">
             <div className="field">
               <p className="field-label">Business stage</p>
@@ -241,6 +266,18 @@ export default function SchemeMatcher() {
                 Reveal my matches
               </button>
             </div>
+          </div>
+        )}
+
+        {isThinking && (
+          <div className="step-view thinking-panel" aria-live="polite">
+            <div className="thinking-spinner" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </div>
+            <p className="thinking-line">{THINKING_LINES[thinkingLine]}</p>
+            <p className="thinking-sub">Personalizing your results based on what you told us</p>
           </div>
         )}
       </div>

@@ -1,14 +1,14 @@
-import { Fraunces, Inter, IBM_Plex_Mono } from "next/font/google";
+import { Martel, Karla, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 
-const fraunces = Fraunces({
+const martel = Martel({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "600", "700", "800"],
   variable: "--font-serif",
   display: "swap",
 });
 
-const inter = Inter({
+const karla = Karla({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
   variable: "--font-sans",
@@ -35,7 +35,21 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${inter.variable} ${plexMono.variable}`}>
+    <html lang="en" className={`${martel.variable} ${karla.variable} ${plexMono.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Runs before paint so dark mode doesn't flash light first.
+            Defaults to light unless the person has explicitly chosen dark. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              try {
+                var t = localStorage.getItem('schemesetu-theme');
+                if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+              } catch (e) {}
+            `,
+          }}
+        />
+      </head>
       <body style={{ fontFamily: "var(--font-sans), sans-serif" }}>{children}</body>
     </html>
   );
