@@ -888,6 +888,60 @@ footer.site-footer p.brand {
   margin: 0 0 14px;
 }
 
+/* Scheme detail — key terms row */
+.key-terms-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.key-term {
+  flex: 1;
+  min-width: 130px;
+  border: 1px solid var(--hair-strong);
+  border-radius: 4px;
+  padding: 10px 12px;
+  background: var(--ivory-2);
+}
+
+.key-term-label {
+  display: block;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--stone);
+  margin-bottom: 4px;
+}
+
+.key-term-value {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--ink);
+}
+
+.caution-note {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-left: 3px solid var(--brass);
+  background: #fbf6ea;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  line-height: 1.6;
+  border-radius: 2px;
+}
+
+[data-theme="dark"] .caution-note {
+  background: #241f14;
+}
+
+.data-currency-note {
+  font-size: 11px;
+  color: var(--stone);
+  margin-top: 6px !important;
+}
+
 /* Thinking / personalization panel */
 .thinking-panel {
   display: flex;

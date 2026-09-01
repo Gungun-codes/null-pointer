@@ -66,7 +66,7 @@ export default function SchemeMatcher() {
       pwd,
       purpose,
     };
-    const matches = matchSchemes({ category, income, stage, sector });
+    const matches = matchSchemes({ purpose, category, income, stage, sector });
 
     setIsThinking(true);
     setThinkingLine(0);
@@ -297,6 +297,7 @@ export default function SchemeMatcher() {
             <p className="eyebrow">{t("results_eyebrow")}</p>
             <h2>{t("results_title")}</h2>
             <p>{t("results_sub")}</p>
+            <p className="data-currency-note">{t("data_currency_note")}</p>
           </div>
 
           <div className="ledger">
@@ -322,6 +323,30 @@ export default function SchemeMatcher() {
                       <p style={{ fontWeight: 600, color: "var(--bottle-deep)" }}>
                         {whyMatch(s, profile, lang)}
                       </p>
+
+                      {s.keyTerms && (
+                        <div className="key-terms-row">
+                          <div className="key-term">
+                            <span className="key-term-label">{t("key_terms_interest")}</span>
+                            <span className="key-term-value">{s.keyTerms.interest}</span>
+                          </div>
+                          <div className="key-term">
+                            <span className="key-term-label">{t("key_terms_moratorium")}</span>
+                            <span className="key-term-value">{s.keyTerms.moratorium}</span>
+                          </div>
+                          <div className="key-term">
+                            <span className="key-term-label">{t("key_terms_repayment")}</span>
+                            <span className="key-term-value">{s.keyTerms.repayment}</span>
+                          </div>
+                        </div>
+                      )}
+
+                      {text.caution && (
+                        <div className="caution-note">
+                          <strong>{t("caution_label")}: </strong>
+                          {text.caution}
+                        </div>
+                      )}
 
                       <p style={{ fontWeight: 600, marginTop: 16, marginBottom: 6 }}>
                         {t("documents_required")}

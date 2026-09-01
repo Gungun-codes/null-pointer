@@ -19,7 +19,7 @@ export const translations = {
       "A private, personal reading of every government scheme available to you — matched against your exact profile, ranked by fit, and explained without the jargon.",
     hero_cta_primary: "Find my schemes",
     hero_cta_secondary: "How it works",
-    stat1_num: "6+",
+    stat1_num: "9",
     stat1_lbl: "Schemes indexed",
     stat2_num: "2 min",
     stat2_lbl: "To your matches",
@@ -98,6 +98,12 @@ export const translations = {
 
     lang_note: "Scheme documents can be dense — switch languages any time.",
     confirm_email_msg: "Check your inbox for a confirmation link to activate your account.",
+    key_terms_interest: "Interest to beneficiary",
+    key_terms_moratorium: "Moratorium",
+    key_terms_repayment: "Repayment period",
+    caution_label: "Good to know",
+    data_currency_note:
+      "Sourced from official NSFDC/PM-SURAJ documentation, August 2026. Discontinued schemes merged into Suvidha/Utkarsh on 01.10.2023 are excluded.",
   },
 
   hi: {
@@ -114,7 +120,7 @@ export const translations = {
       "आपके लिए उपलब्ध हर सरकारी योजना की निजी, व्यक्तिगत जानकारी — आपकी प्रोफ़ाइल के अनुसार मिलान, उपयुक्तता के हिसाब से क्रम में, बिना कठिन शब्दों के।",
     hero_cta_primary: "मेरी योजनाएं देखें",
     hero_cta_secondary: "यह कैसे काम करता है",
-    stat1_num: "6+",
+    stat1_num: "9",
     stat1_lbl: "योजनाएं शामिल",
     stat2_num: "2 मिनट",
     stat2_lbl: "आपके मिलान तक",
@@ -193,6 +199,12 @@ export const translations = {
 
     lang_note: "योजना के दस्तावेज़ अक्सर कठिन होते हैं — कभी भी भाषा बदल सकते हैं।",
     confirm_email_msg: "अपना खाता सक्रिय करने के लिए अपने इनबॉक्स में पुष्टिकरण लिंक देखें।",
+    key_terms_interest: "लाभार्थी को ब्याज",
+    key_terms_moratorium: "छूट अवधि",
+    key_terms_repayment: "चुकौती अवधि",
+    caution_label: "जानना ज़रूरी है",
+    data_currency_note:
+      "आधिकारिक NSFDC/PM-SURAJ दस्तावेज़ों से, अगस्त 2026। 01.10.2023 को Suvidha/Utkarsh में विलय हुई बंद योजनाएं शामिल नहीं हैं।",
   },
 
   hinglish: {
@@ -209,7 +221,7 @@ export const translations = {
       "Aapke liye available har government scheme ki personal jaankari — aapki profile se match karke, best-fit ke hisaab se ranked, bina mushkil jargon ke.",
     hero_cta_primary: "Meri schemes dekho",
     hero_cta_secondary: "Ye kaise kaam karta hai",
-    stat1_num: "6+",
+    stat1_num: "9",
     stat1_lbl: "Schemes indexed",
     stat2_num: "2 min",
     stat2_lbl: "Matches milne tak",
@@ -288,5 +300,11 @@ export const translations = {
 
     lang_note: "Scheme documents kabhi kabhi mushkil hote hain — language kabhi bhi switch kar sakte ho.",
     confirm_email_msg: "Apna account activate karne ke liye apne inbox mein confirmation link check karo.",
+    key_terms_interest: "Beneficiary ko interest",
+    key_terms_moratorium: "Moratorium",
+    key_terms_repayment: "Repayment period",
+    caution_label: "Ye jaanna zaroori hai",
+    data_currency_note:
+      "Official NSFDC/PM-SURAJ documentation se, August 2026. 01.10.2023 ko Suvidha/Utkarsh mein merge hui discontinued schemes shamil nahi hain.",
   },
 };
